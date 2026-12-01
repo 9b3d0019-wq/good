@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>食衣住行育樂 轉蛋機</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+:root{--bg1:#ffe6f0;--bg2:#e3f1ff;--ink:#6a4670;--mute:#a58aa9;--card:#ffffff;--shadow:rgba(150,90,150,.18);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2c2144;--bg2:#1d2a47;--ink:#f7e9ff;--mute:#a995c4;--card:#3a2f58;--shadow:rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2c2144;--bg2:#1d2a47;--ink:#f7e9ff;--mute:#a995c4;--card:#3a2f58;--shadow:rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Huninn","PingFang TC","Microsoft JhengHei",sans-serif;
+background:radial-gradient(circle at 15% 10%,var(--bg1),transparent 55%),radial-gradient(circle at 90% 90%,var(--bg2),transparent 55%),var(--bg2);
+display:flex;justify-content:center}
+main{width:100%;max-width:440px;padding:22px 18px 36px;display:flex;flex-direction:column;align-items:center;gap:16px}
+h1{margin:0;font-size:24px;font-weight:400;text-align:center}
+.machine{position:relative;width:280px;height:400px;flex:none;margin-top:44px}
+.machine.shake{animation:shake .14s infinite}
+@keyframes shake{25%{transform:translate(-3px,1px) rotate(-1deg)}75%{transform:translate(3px,-1px) rotate(1deg)}}
+.dome{position:absolute;left:15px;top:0;width:250px;height:250px;border-radius:50%;border:6px solid #fff;
+background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.95),rgba(255,255,255,.3) 35%,rgba(190,225,255,.35) 100%);
+box-shadow:0 8px 22px var(--shadow),inset 0 -10px 24px rgba(255,255,255,.5);overflow:hidden;z-index:1}
+.cap{position:absolute;width:58px;height:58px;border-radius:50%;border:3px solid rgba(255,255,255,.9);
+background:linear-gradient(180deg,var(--c) 0 50%,#fff 50% 100%);box-shadow:0 3px 6px rgba(0,0,0,.15);
+animation:bob 2.2s ease-in-out infinite;animation-delay:var(--d)}
+.cap::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:rgba(0,0,0,.1)}
+.cap::after{content:"";position:absolute;left:10px;top:8px;width:14px;height:8px;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(-30deg)}
+.shake .cap{animation:jig .18s infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(var(--r))}}
+@keyframes jig{50%{transform:translateY(-14px) rotate(25deg)}}
+.body{position:absolute;left:0;top:215px;width:280px;height:185px;border-radius:34px 34px 30px 30px;z-index:2;
+background:linear-gradient(180deg,#ffa8c3,#ff86ab);box-shadow:0 10px 0 #e8668f,0 18px 26px var(--shadow)}
+.face{position:absolute;left:0;right:0;top:40px;height:40px}
+.eye{position:absolute;top:0;width:13px;height:16px;border-radius:50%;background:#5b2b4a;animation:blink 4s infinite}
+.eye.l{left:98px}.eye.r{left:169px}
+.eye::after{content:"";position:absolute;left:3px;top:3px;width:4px;height:4px;border-radius:50%;background:#fff}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.blush{position:absolute;top:20px;width:20px;height:11px;border-radius:50%;background:#ff5f8f;opacity:.45}
+.blush.l{left:70px}.blush.r{left:190px}
+.mouth{position:absolute;left:127px;top:20px;width:26px;height:13px;border-bottom:4px solid #5b2b4a;border-radius:0 0 26px 26px}
+.knob{position:absolute;left:34px;top:104px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffd23f 60%,#f2b100);
+box-shadow:0 4px 0 #d79a00;display:flex;align-items:center;justify-content:center}
+.knob::after{content:"";width:8px;height:44px;border-radius:4px;background:#fff;opacity:.9}
+.knob.turn{animation:turn .4s ease-in-out}
+@keyframes turn{to{transform:rotate(360deg)}}
+.slot{position:absolute;left:150px;top:112px;width:100px;height:56px;border-radius:18px;background:#7a2f55;box-shadow:inset 0 6px 8px rgba(0,0,0,.35)}
+.drop{position:absolute;z-index:3;width:44px;height:44px;border-radius:50%;border:3px solid #fff;display:none;
+background:linear-gradient(180deg,var(--c) 0 50%,#fff 50% 100%);box-shadow:0 3px 6px rgba(0,0,0,.2)}
+.result{position:relative;width:100%;min-height:128px;background:var(--card);border-radius:28px;box-shadow:0 8px 0 var(--shadow);
+display:flex;align-items:center;gap:18px;padding:16px 22px}
+.badge{position:relative;flex:none;width:104px;height:104px;border-radius:50%;background:#fff;color:#c9b3d4;font-size:54px;
+display:flex;align-items:center;justify-content:center;border:5px solid var(--c,#e2d3ea);box-shadow:0 4px 10px var(--shadow)}
+.badge svg{width:76px;height:76px}
+.badge b{position:absolute;right:-8px;bottom:-6px;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font:400 21px/36px "Huninn",sans-serif;text-align:center;border:3px solid #fff}
+.badge.pop{animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(.2) rotate(-30deg)}to{transform:scale(1)}}
+.t1{font-size:22px}.t2{font-size:15px;color:var(--mute);margin-top:4px}
+.sp{position:absolute;left:68px;top:64px;font-size:20px;pointer-events:none}
+button.go{width:100%;font:inherit;font-size:22px;color:#fff;border:0;border-radius:999px;padding:16px;cursor:pointer;
+background:linear-gradient(180deg,#ff9fc0,#ff6f9e);box-shadow:0 7px 0 #d9507e;transition:transform .1s,box-shadow .1s}
+button.go:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 #d9507e}
+button.go:disabled{filter:grayscale(.4);opacity:.7;cursor:default}
+button.go:focus-visible{outline:3px solid #6aa7ff;outline-offset:3px}
+.log{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-height:56px}
+.st{position:relative;width:62px;height:68px;border-radius:20px;background:#fff;border:3px solid var(--c);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 3px 6px var(--shadow)}
+.st svg{width:36px;height:36px}
+.st em{font-style:normal;font-size:14px;line-height:1;color:var(--c)}
+.st i{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--card);color:var(--ink);font:12px/20px "Huninn",sans-serif;text-align:center;box-shadow:0 1px 3px var(--shadow)}
+.hint{color:var(--mute);font-size:15px;align-self:center}
+main{position:relative;z-index:1}
+.ears{position:absolute;left:80px;top:-50px;width:120px;height:70px;z-index:0;animation:wig 3.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes wig{45%,55%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+.deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.deco svg{position:absolute;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.cl{fill:#fff;opacity:.85}
+@media (prefers-color-scheme:dark){.cl{opacity:.1}}
+@media (prefers-reduced-motion:reduce){.cap,.eye,.machine.shake,.knob.turn,.ears,.deco svg{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+<svg style="top:50px;left:-24px;width:140px" viewBox="0 0 100 50"><g class="cl"><circle cx="30" cy="30" r="16"/><circle cx="52" cy="22" r="20"/><circle cx="74" cy="32" r="14"/><rect x="30" y="30" width="44" height="16" rx="8"/></g></svg>
+<svg style="top:42%;right:-34px;width:160px;animation-delay:-3s" viewBox="0 0 100 50"><g class="cl"><circle cx="30" cy="30" r="16"/><circle cx="52" cy="22" r="20"/><circle cx="74" cy="32" r="14"/><rect x="30" y="30" width="44" height="16" rx="8"/></g></svg>
+<svg style="bottom:5%;left:-14px;width:120px;animation-delay:-5s" viewBox="0 0 100 50"><g class="cl"><circle cx="30" cy="30" r="16"/><circle cx="52" cy="22" r="20"/><circle cx="74" cy="32" r="14"/><rect x="30" y="30" width="44" height="16" rx="8"/></g></svg>
+<svg style="top:90px;right:28px;width:34px;animation-delay:-1s" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#ffd23f" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<svg style="bottom:22%;right:44px;width:24px;animation-delay:-4s" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z" fill="#ff8fb5" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<svg style="top:55%;left:26px;width:22px;animation-delay:-2s" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.2 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#b9a0ff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+</div>
+<main>
+<h1>🎀 食衣住行育樂 轉蛋機 🎀</h1>
+<div class="machine" id="machine">
+<svg class="ears" viewBox="0 0 120 70" aria-hidden="true"><g stroke="#6a4670" stroke-width="2.5"><ellipse cx="40" cy="38" rx="14" ry="31" transform="rotate(-10 40 38)" fill="#fff"/><ellipse cx="40" cy="40" rx="6.500" ry="21" transform="rotate(-10 40 40)" fill="#ffb3cc" stroke="none"/><ellipse cx="80" cy="38" rx="14" ry="31" transform="rotate(10 80 38)" fill="#fff"/><ellipse cx="80" cy="40" rx="6.500" ry="21" transform="rotate(10 80 40)" fill="#ffb3cc" stroke="none"/></g></svg>
+<div class="dome" id="dome"></div>
+<div class="body">
+<div class="face"><i class="eye l"></i><i class="eye r"></i><i class="blush l"></i><i class="blush r"></i><i class="mouth"></i></div>
+<div class="knob" id="knob"></div>
+<div class="slot"></div>
+</div>
+<div class="drop" id="drop"></div>
+</div>
+<div class="result" id="result">
+<div class="badge" id="badge">？</div>
+<div><div class="t1" id="t1">準備好了嗎？</div><div class="t2" id="t2">轉一下，看看會掉出哪一組</div></div>
+</div>
+<button class="go" id="btn">轉一下！</button>
+<div class="log" id="log"><span class="hint">抽到的會貼在這裡</span></div>
+</main>
+<script>
+var ITEMS=[
+{n:"食",c:"#ff8a5c",s:"吃飽飽最重要"},
+{n:"衣",c:"#5db7ff",s:"穿得美美的"},
+{n:"住",c:"#6cd08a",s:"有個舒服的家"},
+{n:"行",c:"#b98aff",s:"出發去冒險"},
+{n:"育",c:"#ffc533",s:"一起學習成長"},
+{n:"樂",c:"#ff74b1",s:"開開心心玩"}];
+var POS=[{x:30,y:150,r:"20deg"},{x:96,y:162,r:"-25deg"},{x:162,y:150,r:"30deg"},
+{x:62,y:100,r:"-15deg"},{x:128,y:104,r:"25deg"},{x:94,y:52,r:"-30deg"}];
+var G='<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#6a4670" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">';
+var FACE=function(x,y){return '<circle cx="'+(x-6)+'" cy="'+y+'" r="1.9" fill="#6a4670" stroke="none"/><circle cx="'+(x+6)+'" cy="'+y+'" r="1.9" fill="#6a4670" stroke="none"/><path d="M'+(x-3)+' '+(y+4)+'Q'+x+' '+(y+7.5)+' '+(x+3)+' '+(y+4)+'" fill="none" stroke-width="2"/><circle cx="'+(x-10)+'" cy="'+(y+4)+'" r="2.6" fill="#ff8fb5" stroke="none" opacity=".7"/><circle cx="'+(x+10)+'" cy="'+(y+4)+'" r="2.6" fill="#ff8fb5" stroke="none" opacity=".7"/>'};
+var ICONS={
+"食":G+'<path d="M32 7C37 7 40 12 52 40c2 6-2 14-8 14H20c-6 0-10-8-8-14C24 12 27 7 32 7z" fill="#fff"/><rect x="22" y="41" width="20" height="13" rx="3" fill="#3b3b55"/>'+FACE(32,29)+'</g></svg>',
+"衣":G+'<path d="M21 9L7 18l6 11 8-4v29h22V25l8 4 6-11-14-9c-2 5-20 5-22 0z" fill="#8ccbff"/>'+FACE(32,36)+'</g></svg>',
+"住":G+'<rect x="41" y="9" width="7" height="14" fill="#ff9e9e"/><path d="M6 31L32 8l26 23z" fill="#ff8a8a"/><rect x="13" y="31" width="38" height="24" rx="3" fill="#fff"/><path d="M27 55V44a5 5 0 0 1 10 0v11z" fill="#ffc533"/><rect x="17" y="36" width="8" height="8" rx="2" fill="#bfe3ff"/><rect x="39" y="36" width="8" height="8" rx="2" fill="#bfe3ff"/></g></svg>',
+"行":G+'<rect x="5" y="20" width="54" height="28" rx="11" fill="#c9a8ff"/><rect x="11" y="26" width="13" height="10" rx="3" fill="#fff"/><rect x="28" y="26" width="13" height="10" rx="3" fill="#fff"/><circle cx="52" cy="40" r="2.500" fill="#ffd23f"/><circle cx="19" cy="50" r="6.500" fill="#5b3a6a"/><circle cx="45" cy="50" r="6.500" fill="#5b3a6a"/><circle cx="19" cy="50" r="2.500" fill="#fff" stroke="none"/><circle cx="45" cy="50" r="2.500" fill="#fff" stroke="none"/><path d="M14 42q3 2.500 6 0" fill="none" stroke-width="2"/></g></svg>',
+"育":G+'<path d="M32 18C24 13 14 13 7 15v35c7-2 17-2 25 3z" fill="#fff"/><path d="M32 18c8-5 18-5 25-3v35c-7-2-17-2-25 3z" fill="#fff3c4"/><path d="M13 24c4-1 9-1 13 1M13 31c4-1 9-1 13 1M38 25c4-2 9-2 13-1M38 32c4-2 9-2 13-1" fill="none" stroke="#ffc533" stroke-width="2.500"/><path d="M32 3l2.200 4.600 5 .6-3.700 3.400 1 5L32 14.200 27.500 16.600l1-5-3.700-3.400 5-.6z" fill="#ffd23f"/></g></svg>',
+"樂":G+'<path d="M25 14l27-5v10l-27 5z" fill="#ff74b1"/><rect x="25" y="14" width="4" height="32" fill="#ff74b1"/><rect x="48" y="9" width="4" height="32" fill="#ff74b1"/><circle cx="20" cy="47" r="9" fill="#ffa3cc"/><circle cx="43" cy="42" r="9" fill="#ffa3cc"/><circle cx="17" cy="46" r="1.500" fill="#6a4670" stroke="none"/><circle cx="23" cy="46" r="1.500" fill="#6a4670" stroke="none"/><circle cx="40" cy="41" r="1.500" fill="#6a4670" stroke="none"/><circle cx="46" cy="41" r="1.500" fill="#6a4670" stroke="none"/><path d="M18 50q2 2 4 0M41 45q2 2 4 0" fill="none" stroke-width="1.800"/></g></svg>'
+};
+var remaining=ITEMS.slice(),drawn=[],busy=false;
+var $=function(i){return document.getElementById(i)};
+var machine=$("machine"),dome=$("dome"),knob=$("knob"),drop=$("drop"),
+badge=$("badge"),t1=$("t1"),t2=$("t2"),btn=$("btn"),log=$("log"),result=$("result");
+function rnd(n){if(window.crypto&&crypto.getRandomValues){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}return Math.floor(Math.random()*n)}
+function renderDome(){
+  dome.innerHTML="";
+  ITEMS.forEach(function(it,i){
+    if(remaining.indexOf(it)<0)return;
+    var d=document.createElement("div");d.className="cap";
+    d.style.cssText="left:"+POS[i].x+"px;top:"+POS[i].y+"px;--c:"+it.c+";--r:"+POS[i].r+";--d:-"+(i*.37)+"s;transform:rotate("+POS[i].r+")";
+    dome.appendChild(d);
+  });
+}
+function renderLog(){
+  log.innerHTML="";
+  if(!drawn.length){log.innerHTML='<span class="hint">抽到的會貼在這裡</span>';return}
+  drawn.forEach(function(it,i){
+    var s=document.createElement("div");s.className="st";s.style.setProperty("--c",it.c);
+    s.innerHTML=ICONS[it.n]+"<em>"+it.n+"</em><i>"+(i+1)+"</i>";log.appendChild(s);
+  });
+}
+function updateBtn(){
+  btn.disabled=busy;
+  btn.textContent=busy?"轉轉轉…":(remaining.length?"轉一下！":"再玩一次");
+}
+function burst(){
+  var em=["✨","💖","⭐","🌸","💫"];
+  for(var i=0;i<14;i++){
+    var s=document.createElement("span");s.className="sp";s.textContent=em[rnd(em.length)];
+    result.appendChild(s);
+    var a=Math.random()*Math.PI*2,d=50+Math.random()*70;
+    var an=s.animate([{transform:"translate(0,0) scale(.4)",opacity:1},
+      {transform:"translate("+Math.cos(a)*d+"px,"+Math.sin(a)*d+"px) scale(1.2)",opacity:0}],
+      {duration:900+Math.random()*400,easing:"ease-out"});
+    an.onfinish=(function(el){return function(){el.remove()}})(s);
+  }
+}
+function show(it){
+  badge.innerHTML=ICONS[it.n]+"<b>"+it.n+"</b>";badge.style.setProperty("--c",it.c);
+  badge.classList.remove("pop");void badge.offsetWidth;badge.classList.add("pop");
+  t1.textContent="第 "+drawn.length+" 個：「"+it.n+"」";
+  t2.textContent=remaining.length?it.s+"，還剩 "+remaining.length+" 個":it.s+"，全部抽完囉！🎉";
+  burst();
+}
+function draw(){
+  if(busy)return;
+  if(!remaining.length){reset();return}
+  busy=true;updateBtn();
+  machine.classList.add("shake");knob.classList.add("turn");
+  t1.textContent="轉轉轉…";t2.textContent="會是哪一個呢？";
+  setTimeout(function(){
+    var idx=rnd(remaining.length),it=remaining.splice(idx,1)[0],p=POS[ITEMS.indexOf(it)];
+    machine.classList.remove("shake");knob.classList.remove("turn");
+    renderDome();
+    var sx=15+6+p.x+7,sy=6+p.y+7,dx=198-sx,dy=330-sy;
+    drop.style.cssText="display:block;left:"+sx+"px;top:"+sy+"px;--c:"+it.c;
+    var an=drop.animate([
+      {transform:"translate(0,0) rotate(0)"},
+      {transform:"translate("+dx*.7+"px,"+dy*.55+"px) rotate(200deg)",offset:.55},
+      {transform:"translate("+dx+"px,"+dy+"px) rotate(320deg)",offset:.8},
+      {transform:"translate("+dx+"px,"+(dy-18)+"px) rotate(340deg)",offset:.9},
+      {transform:"translate("+dx+"px,"+dy+"px) rotate(360deg)"}
+    ],{duration:420,easing:"ease-in",fill:"forwards"});
+    an.onfinish=function(){
+      drop.style.display="none";drawn.push(it);
+      busy=false;renderLog();updateBtn();show(it);
+    };
+  },400);
+}
+function reset(){
+  remaining=ITEMS.slice();drawn=[];
+  badge.textContent="？";badge.style.removeProperty("--c");
+  t1.textContent="準備好了嗎？";t2.textContent="轉一下，看看會掉出哪一組";
+  renderDome();renderLog();updateBtn();
+}
+btn.addEventListener("click",draw);
+renderDome();updateBtn();
+</script>
+</body>
+</html>
